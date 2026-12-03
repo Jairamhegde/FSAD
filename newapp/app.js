@@ -1,7 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom';
 
-// 1. Home Component
 function Home() {
     return (
         <div>
@@ -11,17 +10,17 @@ function Home() {
     );
 }
 
-// 2. About Component
+
 function About() {
     return (
         <div>
             <h2>About Page</h2>
-            <p>Learn more about us on this page.</p>
+            <p>Learn more about us on this page., log</p>
         </div>
     );
 }
 
-// 3. Profile Component
+
 function Profile() {
     return (
         <div>
@@ -65,21 +64,20 @@ function MyComponent() {
     );
 }
 
-// Main App Component with Router and Navigation
 function App() {
     return (
         <BrowserRouter>
             <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
                 <h1>My React App</h1>
 
-                {/* Navigation Bar */}
+
                 <nav style={{ display: "flex", gap: "15px", marginBottom: "20px" }}>
                     <Link to="/" style={{ textDecoration: "none", color: "#007bff" }}>Home</Link>
                     <Link to="/about" style={{ textDecoration: "none", color: "#007bff" }}>About</Link>
                     <Link to="/profile" style={{ textDecoration: "none", color: "#007bff" }}>Profile</Link>
                 </nav>
 
-                {/* MyComponent Button Display */}
+
                 <div style={{ marginBottom: "20px" }}>
                     <p>Programmatic Navigation Button:</p>
                     <MyComponent />
@@ -87,7 +85,7 @@ function App() {
 
                 <hr style={{ margin: "20px 0" }} />
 
-                {/* Route Views */}
+
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/about" element={<About />} />
