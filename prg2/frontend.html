@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        form {
+            margin-bottom: 25px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Student Information Form</h2>
+
+        <!-- GET Form -->
+        <form action="/submit-get" method="get">
+            <h3>Using GET Method</h3>
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Branch:</label>
+            <input type="text" name="branch" required>
+
+            <label>Semester:</label>
+            <input type="text" name="semester" required>
+
+            <button type="submit">Submit (GET)</button>
+        </form>
+
+        <!-- POST Form -->
+        <form action="/submit-post" method="post">
+            <h3>Using POST Method</h3>
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Branch:</label>
+            <input type="text" name="branch" required>
+
+            <label>Semester:</label>
+            <input type="text" name="semester" required>
+
+            <button type="submit">Submit (POST)</button>
+        </form>
+    </div>
+</body>
+
+</html>
