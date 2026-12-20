@@ -69,3 +69,32 @@ db.catalog.aggregate([
         }
     }
 ])
+
+
+db.products.find().sort({ price: 1
+})
+
+
+db.students.aggregate([
+    {
+        $match: {
+            marks: { $gt: 80
+            }
+        }
+    },
+    {
+        $sort: {
+            marks: -1
+        }
+    },
+    {
+        $limit: 3
+    },
+    {
+        $project: {
+            _id: 0,
+            name: 1,
+            marks: 1
+        }
+    }
+])

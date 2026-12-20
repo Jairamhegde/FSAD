@@ -15,7 +15,7 @@ function formatResponse(method, name, branch, semester) {
         <div style="font-family: Arial; padding: 20px;">
             <h2>Student Information (${method})</h2>
             <p><b>Name:</b> ${name}</p>
-            <p><b>Branch:</b> ${branch}</p>
+            <p><b>Branch:</b> <u>${branch}</u></p>
             <p><b>Semester:</b> ${semester}</p>
             <a href="/">Go Back</a>
         </div>

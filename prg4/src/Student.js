@@ -103,12 +103,8 @@ function StudentListTable() {
   const [students, setStudents] = useState(studentList);
 
   const addStudent = (student) => {
-    const newStudent = {
-      ...student,
-      slno: students.length + 1
-    };
-
-    setStudents([...students, newStudent]);
+    student.slno = students.length + 1;
+    setStudents(students.concat(student));
   };
 
   return (

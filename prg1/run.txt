@@ -1,0 +1,14 @@
+npm init -y
+npm install express
+node app.js
+
+open localhost:3000 in postman
+http://localhost:3000/books
+
+# perform crud using body
+{
+  "title": "1984",
+  "author": "George Orwell",
+  "price": 12.00,
+  "quantity": 8
+}
