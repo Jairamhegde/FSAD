@@ -1,13 +1,13 @@
 
 import React, { useState } from "react";
 
-// Initial student data
+
 const studentList = [
   { slno: 1, name: "stud1", usn: "rvce1", tmarks: 150 },
   { slno: 2, name: "stud2", usn: "rvce2", tmarks: 145 }
 ];
 
-// Component to display one student row
+
 function StudentRow({ student }) {
   return (
     <tr>
@@ -19,7 +19,6 @@ function StudentRow({ student }) {
   );
 }
 
-// Component to display student table
 function StudentsTable({ students }) {
   return (
     <table border="1" cellPadding="10">
@@ -44,7 +43,7 @@ function StudentsTable({ students }) {
   );
 }
 
-// Component to add a student
+
 function StudentAddSubmit({ addStudent }) {
   const [name, setName] = useState("");
   const [usn, setUsn] = useState("");
@@ -61,7 +60,6 @@ function StudentAddSubmit({ addStudent }) {
 
     addStudent(student);
 
-    // Clear form
     setName("");
     setUsn("");
     setTmarks("");
@@ -98,7 +96,6 @@ function StudentAddSubmit({ addStudent }) {
   );
 }
 
-// Main component
 function StudentListTable() {
   const [students, setStudents] = useState(studentList);
 

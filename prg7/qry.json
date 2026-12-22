@@ -1,0 +1,70 @@
+
+db.employees.find({ salary: { $gt: 80000
+    }
+})
+
+
+db.employees.find({ salary: { $lt: 80000
+    }
+})
+
+db.employees.find({ performance_score: { $gte: 4.2, $lte: 4.5
+    }
+})
+
+db.employees.find({ department: { $eq: "Engineering"
+    }
+})
+
+db.employees.find({ status: { $ne: "On Leave"
+    }
+})
+
+db.employees.find({ department: { $in: [
+            "Engineering",
+            "HR"
+        ]
+    }
+})
+
+db.employees.find({ department: { $nin: [
+            "Engineering",
+            "HR"
+        ]
+    }
+})
+
+
+db.employees.find({
+    $and: [
+        { department: "Engineering"
+        },
+        { salary: { $gt: 95000
+            }
+        }
+    ]
+})
+
+db.employees.find({
+    $or: [
+        { department: "HR"
+        },
+        { status: "On Leave"
+        }
+    ]
+})
+
+db.employees.find({
+    salary: { $not: { $gt: 85000
+        }
+    }
+})
+
+db.employees.find({
+    $nor: [
+        { department: "HR"
+        },
+        { status: "On Leave"
+        }
+    ]
+})

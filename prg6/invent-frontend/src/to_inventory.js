@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-// Component 1: Display Inventory
 function Display_Inventory() {
     const [inventory, setInventory] = useState([]);
 
-    // Fetch inventory from backend
     const loadData = async () => {
         const response = await axios.get("http://localhost:8000");
         setInventory(response.data);
@@ -14,6 +12,11 @@ function Display_Inventory() {
     useEffect(() => {
         loadData();
     }, []);
+
+    const deleteItem = async (id) => {
+        await axios.delete(`http://localhost:8000/delete/${id}`);
+        loadData();
+    };
 
     return (
         <div>
@@ -26,6 +29,7 @@ function Display_Inventory() {
                         <th>Product Name</th>
                         <th>Quantity</th>
                         <th>Price</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
 
@@ -36,6 +40,9 @@ function Display_Inventory() {
                             <td>{item.prodname}</td>
                             <td>{item.qty}</td>
                             <td>{item.price}</td>
+                            <td>
+                                <button type="button" onClick={() => deleteItem(item.id)}>Delete</button>
+                            </td>
                         </tr>
                     ))}
                 </tbody>
@@ -46,36 +53,30 @@ function Display_Inventory() {
     );
 }
 
-// Component 2: Add Inventory
 function AddInventory({ refresh }) {
-    const [id, setId] = useState(0);
+    const [id, setId] = useState("");
     const [name, setName] = useState("");
-    const [qty, setQty] = useState(0);
-    const [price, setPrice] = useState(0);
+    const [qty, setQty] = useState("");
+    const [price, setPrice] = useState("");
 
     const SubmitEvent = async (e) => {
         e.preventDefault();
 
         const data = {
-            id: id,
+            id: Number(id),
             prodname: name,
-            qty: qty,
-            price: price
+            qty: Number(qty),
+            price: Number(price)
         };
 
-        // Send data to backend
         await axios.post("http://localhost:8000/add", data);
 
-        alert("Product Added");
-
-        // Reload inventory
         refresh();
 
-        // Clear form
-        setId(0);
+        setId("");
         setName("");
-        setQty(0);
-        setPrice(0);
+        setQty("");
+        setPrice("");
     };
 
     return (
@@ -91,7 +92,8 @@ function AddInventory({ refresh }) {
                                 <input
                                     type="number"
                                     value={id}
-                                    onChange={(e) => setId(Number(e.target.value))}
+                                    onChange={(e) => setId(e.target.value)}
+                                    required
                                 />
                             </td>
                         </tr>
@@ -114,7 +116,8 @@ function AddInventory({ refresh }) {
                                 <input
                                     type="number"
                                     value={qty}
-                                    onChange={(e) => setQty(Number(e.target.value))}
+                                    onChange={(e) => setQty(e.target.value)}
+                                    required
                                 />
                             </td>
                         </tr>
@@ -125,7 +128,8 @@ function AddInventory({ refresh }) {
                                 <input
                                     type="number"
                                     value={price}
-                                    onChange={(e) => setPrice(Number(e.target.value))}
+                                    onChange={(e) => setPrice(e.target.value)}
+                                    required
                                 />
                             </td>
                         </tr>

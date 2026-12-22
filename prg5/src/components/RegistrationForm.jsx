@@ -10,7 +10,8 @@ class RegistrationForm extends Component {
             name: '',
             email: '',
             password: '',
-            errors: {}
+            errors: {},
+            submitted: null
         };
     }
 
@@ -44,7 +45,15 @@ class RegistrationForm extends Component {
         e.preventDefault();
 
         if (this.validate()) {
+            this.setState({
+                submitted: {
+                    name: this.state.name,
+                    email: this.state.email
+                }
+            });
             alert("Registration Successful!");
+        } else {
+            this.setState({ submitted: null });
         }
     };
 
@@ -85,6 +94,14 @@ class RegistrationForm extends Component {
                     <button type="submit">Register</button>
 
                 </form>
+
+                {this.state.submitted && (
+                    <div className="result-box">
+                        <p><strong>Registration Successful</strong></p>
+                        <p>Name: {this.state.submitted.name}</p>
+                        <p>Email: {this.state.submitted.email}</p>
+                    </div>
+                )}
             </div>
         );
     }

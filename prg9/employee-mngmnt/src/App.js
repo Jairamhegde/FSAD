@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-// json-server endpoint (default port is usually 5000 or 3001)
-const API = "http://localhost:500/employees";
+
+const API = "http://localhost:5000/employees";
 
 function App() {
   const [employees, setEmployees] = useState([]);
@@ -11,7 +11,7 @@ function App() {
   const [email, setEmail] = useState("");
   const [editId, setEditId] = useState(null);
 
-  // 1. Fetch employees from the backend
+
   const fetchEmployees = async () => {
     try {
       const response = await axios.get(API);
@@ -21,12 +21,11 @@ function App() {
     }
   };
 
-  // 2. Load employees on initial render
   useEffect(() => {
     fetchEmployees();
   }, []);
 
-  // 3. Add new employee (POST) or Update existing employee (PUT)
+
   const addEmployee = async (e) => {
     e.preventDefault();
 
@@ -38,27 +37,26 @@ function App() {
 
     try {
       if (editId) {
-        // Update existing record
+
         await axios.put(`${API}/${editId}`, emp);
         setEditId(null);
       } else {
-        // Create new record
+
         await axios.post(API, emp);
       }
 
-      // Clear input fields
+
       setfName("");
       setlName("");
       setEmail("");
 
-      // Refresh list
+
       fetchEmployees();
     } catch (error) {
       console.error("Error saving employee:", error);
     }
   };
 
-  // 4. Populate form to edit an employee
   const handleEdit = (emp) => {
     setEditId(emp.id);
     setfName(emp.firstName || emp.fname || "");
@@ -66,7 +64,6 @@ function App() {
     setEmail(emp.email || "");
   };
 
-  // 5. Delete an employee
   const deleteEmployee = async (id) => {
     try {
       await axios.delete(`${API}/${id}`);
@@ -80,7 +77,6 @@ function App() {
     <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
       <h2>Employee Management</h2>
 
-      {/* Form for Add / Update */}
       <div style={{ marginBottom: "20px" }}>
         <form onSubmit={addEmployee}>
           <input
@@ -130,7 +126,6 @@ function App() {
         </form>
       </div>
 
-      {/* Table displaying employees */}
       <div>
         <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%" }}>
           <thead>

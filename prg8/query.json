@@ -1,0 +1,59 @@
+
+db.catalog.createIndex({
+  name: "text",
+  description: "text",
+  tags: "text"
+})
+
+
+db.catalog.countDocuments({})
+db.getCollectionNames().length
+db.stats()
+
+db.catalog.aggregate([
+    {
+    $match: {
+      $text: {
+        $search: "durable backpack"
+            }
+        }
+    },
+    {
+    $project: {
+      _id: 0,
+      name: 1,
+      price: 1,
+      score: { $meta: "textScore"
+            }
+        }
+    }
+])
+
+
+db.products.find().sort({ price: 1
+})
+
+
+db.students.aggregate([
+    {
+        $match: {
+            price: { $gt: 100
+            }
+        }
+    },
+    {
+        $sort: {
+            marks: -1
+        }
+    },
+    {
+        $limit: 3
+    },
+    {
+        $project: {
+            _id: 0,
+            name: 1,
+            price: 1
+        }
+    }
+])
